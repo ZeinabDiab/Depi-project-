@@ -1,270 +1,213 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0B1F3A,35:0F766E,70:00C9A7,100:F5B700&height=260&section=header&text=Stock%20Market%20Analytics&fontSize=52&fontColor=FFFFFF&animation=fadeIn&fontAlignY=36&desc=Investment%20Decision%20Support%20Dashboard&descSize=22&descAlignY=58" width="100%" alt="Header" />
+<img src="assets/banner.png" alt="Stock Vision banner" width="100%"/>
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=24&pause=1000&color=00C9A7&center=true&vCenter=true&width=850&height=50&lines=%F0%9F%87%AA%F0%9F%87%AC+Digital+Egypt+Pioneers+Initiative;Turning+Market+Data+Into+Insights+%F0%9F%93%88;Python+%2B+SQL+%2B+Power+BI;Data+Driven+Investment+Support+%F0%9F%92%B9" alt="Animated typing header" />
+# 📈 Stock Vision
+### Stock Market Analytics & Investment Decision Support Dashboard
 
-<br/>
+**From raw Egyptian Exchange (EGX) market data to clear, interactive insights — with Python, SQL Server, and Power BI.**
 
-<img src="https://img.shields.io/badge/DEPI-Professional%20Data%20Analysis-00C9A7?style=for-the-badge&logo=databricks&logoColor=white" />
-<img src="https://img.shields.io/badge/Digital%20Egypt-Pioneers-CE1126?style=for-the-badge" />
-<img src="https://img.shields.io/badge/Project-Phase%201-2563EB?style=for-the-badge" />
-<img src="https://img.shields.io/badge/Status-In%20Progress-F59E0B?style=for-the-badge" />
-
-<br/>
-
-<img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" />
-<img src="https://img.shields.io/badge/SQL-336791?style=flat-square&logo=postgresql&logoColor=white" />
-<img src="https://img.shields.io/badge/Power%20BI-F2C811?style=flat-square&logo=powerbi&logoColor=black" />
-<img src="https://img.shields.io/badge/Yahoo%20Finance-6001D2?style=flat-square&logo=yahoo&logoColor=white" />
-<img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white" />
-<img src="https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white" />
-
-<br/><br/>
-
-<b>Transforming historical stock market data into meaningful financial insights through data analysis, SQL, Python, and interactive Power BI dashboards.</b>
-
-<br/><br/>
-
-🟩 🟥 🟩 🟩 🟥 🟩 🟩 🟩 🟥 🟩 &nbsp;📈&nbsp; 🟥 🟩 🟩 🟥 🟩 🟩 🟥 🟩 🟩 🟩
+![DEPI](https://img.shields.io/badge/DEPI-Professional%20Data%20Analysis-1E7BFF?style=for-the-badge)
+![Python](https://img.shields.io/badge/Python-yfinance%20·%20pandas-1FBF75?style=for-the-badge&logo=python&logoColor=white)
+![SQL Server](https://img.shields.io/badge/SQL%20Server-StockDB-F0323C?style=for-the-badge&logo=microsoftsqlserver&logoColor=white)
+![Power BI](https://img.shields.io/badge/Power%20BI-6%20Pages-F5D90A?style=for-the-badge&logo=powerbi&logoColor=black)
 
 </div>
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0F766E,50:00C9A7,100:F5B700&height=4" width="100%" />
+---
 
 ## 🌟 Overview
 
-The **Stock Market Analytics & Investment Decision Support Dashboard** is a data analytics project developed as part of the Digital Egypt Pioneers Initiative (DEPI) – Professional Data Analysis Track.
+Stock data is spread across many companies and trading dates, which makes it hard to monitor market direction, compare stocks, and understand risk from raw records alone.
 
-The project aims to collect, process, analyze, and visualize stock market data to help users understand historical market performance, compare companies, monitor trading activity, and evaluate historical price volatility.
+**Stock Vision** solves this with one end-to-end workflow: it collects historical EGX prices from Yahoo Finance, cleans and validates them with Python, stores them in SQL Server, and exposes them through a six-page interactive Power BI dashboard.
 
-By combining Python, SQL, and Power BI, the project is planned to transform raw financial data into structured information and interactive visual insights.
+The project was developed as part of the **Digital Egypt Pioneers Initiative (DEPI) – Professional Data Analysis Track**.
+
+> The dashboard supports exploration and evaluation of historical data. It is **not** an automated trading system and does not promise investment outcomes.
+
+## 👤 Who Is It For?
+
+| Audience | What they get |
+| --- | --- |
+| **Individual investors** | Review stock movements and historical performance, and compare selected companies |
+| **Finance learners** | Understand returns, trading volume, and volatility through visuals |
+| **Analysts & researchers** | Work with structured datasets and interactive visuals to study market behavior |
+
+## 🏗️ Architecture & Data Flow
 
 <div align="center">
-
-| 🐍 Python | 🗄️ SQL | 💹 Power BI |
-|:---:|:---:|:---:|
-| Extract & clean | Store & query | Visualize & decide |
-
+<img src="assets/architecture.png" alt="Stock Vision architecture and data flow" width="100%"/>
 </div>
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:F5B700,50:00C9A7,100:0F766E&height=4" width="100%" />
+| Stage | Tool | What happens |
+| --- | --- | --- |
+| 01 Source | Yahoo Finance | Historical market data for EGX stock symbols |
+| 02 Collect | Python | Download in batches, clean records, calculate `DailyReturn` |
+| 03 Store | SQL Server | Raw and cleaned tables plus analytical views |
+| 04 Analyze | Power BI | Data model, measures, and interactive dashboard |
 
-## 🎯 Project Objectives
+**Incremental updates:** the Python script checks the latest stored date and revisits recent days so delayed records are captured.
 
-- 📥 Collect daily stock market data from Yahoo Finance.
-- 🧹 Clean, transform, and validate financial datasets.
-- 🗄️ Organize structured data using SQL.
-- 📊 Perform Exploratory Data Analysis (EDA).
-- 📈 Calculate financial and statistical KPIs.
-- ⚖️ Compare historical performance across selected companies.
-- 💡 Develop interactive Power BI dashboards.
-- 🔍 Support informed investment analysis through transparent historical indicators.
+## 🐍 Python Pipeline
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0F766E,50:00C9A7,100:F5B700&height=4" width="100%" />
+- **Extraction:** reads stock symbols from an Excel file and downloads historical prices through `yfinance`.
+- **Cleaning:** removes duplicates and invalid records, handles missing values, sorts by symbol and date, and calculates `DailyReturn`.
+- **Quality checks:** non-null prices, positive prices, `High ≥ Low` validation, and rounded price fields.
+- **Loading:** uses SQLAlchemy with staging tables and SQL `MERGE` logic to insert new rows and update existing ones.
 
-## 🏗️ Proposed Data Workflow
+**Libraries:** `yfinance` · `pandas` · `numpy` · `sqlalchemy` · `logging` · `datetime` · `time`
 
-The planned workflow follows a structured data analytics pipeline:
+## 🗄️ SQL Server Database
 
-```mermaid
-flowchart TD
-    A["📡 Yahoo Finance API / Data Source"] --> B["🐍 Python Data Extraction"]
-    B --> C["🧹 Data Cleaning & Transformation"]
-    C --> D["🗄️ SQL Database"]
-    D --> E["📊 Exploratory Data Analysis"]
-    E --> F["📈 KPI Calculation"]
-    F --> G["💹 Power BI Dashboard"]
-    G --> H["💡 Insights & Decision Support"]
+Database: **`StockDB`** (SQL Server Express)
 
-    style A fill:#164e63,color:#fff,stroke:#00C9A7,stroke-width:2px
-    style B fill:#1d4ed8,color:#fff,stroke:#60a5fa,stroke-width:2px
-    style C fill:#0f766e,color:#fff,stroke:#5eead4,stroke-width:2px
-    style D fill:#334155,color:#fff,stroke:#94a3b8,stroke-width:2px
-    style E fill:#4338ca,color:#fff,stroke:#a5b4fc,stroke-width:2px
-    style F fill:#0369a1,color:#fff,stroke:#7dd3fc,stroke-width:2px
-    style G fill:#ca8a04,color:#fff,stroke:#fde047,stroke-width:2px
-    style H fill:#15803d,color:#fff,stroke:#86efac,stroke-width:2px
-```
+| Table | Purpose | Primary key |
+| --- | --- | --- |
+| `StockPrices` | Raw stock-price records | `Symbol` + `TradeDate` |
+| `StockPrices_Clean` | Cleaned records including `DailyReturn` | `Symbol` + `TradeDate` |
 
-> [!NOTE]
-> This represents the proposed architecture, not a completed implementation.
+| View | Description |
+| --- | --- |
+| `DimSymbol` | Unique stock symbols and names |
+| `StockMetrics` | Historical price, volume, return, and traded value |
+| `Latest` | Latest available row per stock plus an activity flag |
+| `MarketDaily` | Daily market breadth, volume, value, and average return |
+| `MonthlySummary` | Monthly averages, highs, lows, volume, and trading days |
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:F5B700,50:00C9A7,100:0F766E&height=4" width="100%" />
+SQL analysis queries cover: Market Overview, Top Gainers, Top Losers, Most Active Stocks, Monthly Analysis, Historical Performance, and Stock Details.
+
+## 💹 Power BI Dashboard
+
+A landing page links to six focused analytical pages, all sharing one dark financial visual style and consistent navigation.
+
+<div align="center">
+<img src="assets/screenshots/00_landing.jpg" alt="Landing page" width="85%"/>
+</div>
+
+### 01 · Market Overview
+Total market value, volume, advancers and decliners, top gainers, top losers, most active stocks, trading-value trend, and market breadth.
+
+<img src="assets/screenshots/01_market_overview.jpg" alt="Market Overview" width="100%"/>
+
+### 02 · Latest Trading Day
+Last close, daily change, price range, volume, and short-term price behavior for the latest available session.
+
+<img src="assets/screenshots/02_latest_trading_day.jpg" alt="Latest Trading Day" width="100%"/>
+
+### 03 · Market Screener
+Compare return with trading volume, explore volume distribution with a treemap, inspect price versus return, and review a detailed stock table.
+
+<img src="assets/screenshots/03_market_screener.jpg" alt="Market Screener" width="100%"/>
+
+### 04 · Stock Performance
+Analyze one stock over a chosen date range: latest price, period return, average daily return, highest price, total volume, price and return charts, and positive/negative day analysis.
+
+<img src="assets/screenshots/04_stock_performance.jpg" alt="Stock Performance" width="100%"/>
+
+### 05 · Stock Comparison
+Compare two independently selected stocks over the same period: latest prices, period returns, total volume, price movement, and daily return and volume patterns.
+
+<img src="assets/screenshots/05_stock_comparison.jpg" alt="Stock Comparison" width="100%"/>
+
+### 06 · Risks & Volatility
+Highest-risk stock, worst daily loss, average volatility, high-risk stock count, risk-versus-return scatter plot, and a volatility ranking with a risk table.
+
+<img src="assets/screenshots/06_risks_volatility.jpg" alt="Risks and Volatility" width="100%"/>
+
+## 📊 Key Metrics
+
+| Metric | Description | Calculation |
+| --- | --- | --- |
+| Opening / Closing Price | Start and end of the daily price | `Open` / `Close` |
+| Daily Return | Daily percentage price change | `((Close / Previous Close) - 1) × 100` |
+| Daily Price Range | Intraday price difference | `High - Low` |
+| Trading Volume | Number of shares traded | `Volume` |
+| Average Trading Volume | Average daily trading activity | `AVG(Volume)` |
+| Historical Volatility | Variation in daily returns | `STDEV(Returns)` |
+| Period Return | Performance over a selected period | `((Last Close / First Close) - 1) × 100` |
 
 ## 🛠️ Technology Stack
 
-<div align="center">
-
-<img src="https://skillicons.dev/icons?i=python,mysql,powerbi,git,github&theme=dark" alt="Technology icons" />
-
-</div>
-
 | Technology | Purpose |
-|---|---|
-| 🐍 **Python** | Data extraction, preparation, and analysis |
-| 🗄️ **SQL** | Structured storage, querying, and data management |
-| 💹 **Power BI** | Interactive dashboards and data visualization |
-| 📡 **Yahoo Finance** | Financial market data source |
-| 🔀 **Git & GitHub** | Version control and team collaboration |
+| --- | --- |
+| Python | Data extraction, cleaning, transformation, and loading |
+| SQL Server | Structured storage, analytical views, and reporting queries |
+| Power BI | Data model, measures, and interactive dashboard |
+| Yahoo Finance | Historical market data source |
+| Git & GitHub | Version control and team collaboration |
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0F766E,50:00C9A7,100:F5B700&height=4" width="100%" />
+## 📁 Repository Structure
 
-## 📊 Key Performance Indicators (KPIs)
-
-The dashboard is planned to include the following financial indicators:
-
-<details open>
-<summary><b>📈 Click to expand / collapse the KPI table</b></summary>
-
-<br/>
-
-| KPI | Description | Calculation |
-|---|---|---|
-| 🟢 Opening Price | Starting daily stock price | Open |
-| 🔴 Closing Price | Ending daily stock price | Close |
-| 📉 Daily Return | Daily percentage price change | ((Current Close / Previous Close) - 1) × 100 |
-| ↕️ Daily Price Range | Intraday price difference | High - Low |
-| 🔊 Trading Volume | Number of shares traded | Volume |
-| 📊 Average Trading Volume | Average daily trading activity | Average(Volume) |
-| 🌊 Historical Volatility | Variation in historical daily returns | Standard Deviation(Returns) |
-| 🏁 Period Return | Performance over a selected period | ((Last Close / First Close) - 1) × 100 |
-
-</details>
-
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:F5B700,50:00C9A7,100:0F766E&height=4" width="100%" />
-
-## 📅 Project Roadmap
-
-```mermaid
-%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#0F766E", "primaryTextColor": "#ffffff", "primaryBorderColor": "#00C9A7", "lineColor": "#F5B700", "secondaryColor": "#2563EB", "tertiaryColor": "#164e63"}}}%%
-gantt
-    title DEPI Stock Market Analytics - Timeline
-    dateFormat  YYYY-MM-DD
-    axisFormat  %b %d
-    section Planning
-    Project Scope & Planning              :p1, 2026-10-13, 2026-10-16
-    section Data
-    Data Collection & Inspection          :p2, 2026-10-17, 2026-10-21
-    Data Cleaning & Transformation        :p3, 2026-10-22, 2026-10-28
-    section Analysis
-    Exploratory Data Analysis & KPIs      :p4, 2026-10-29, 2026-11-05
-    section Dashboard
-    Data Modeling & Dashboard Development :p5, 2026-11-06, 2026-11-15
-    section Delivery
-    Validation & Testing                  :p6, 2026-11-16, 2026-11-21
-    Documentation & Presentation          :p7, 2026-11-22, 2026-11-29
-    Final Submission                      :milestone, p8, 2026-11-30, 0d
 ```
+Depi-project-/
+├── code/             # Python source code and SQL scripts
+├── documetation/     # Literature review, planning, and requirements
+├── assets/           # README images and dashboard screenshots
+└── README.md
+```
+
+## 🚀 Getting Started
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/ZeinabDiab/Depi-project-.git
+   cd Depi-project-
+   ```
+2. **Install Python dependencies**
+   ```bash
+   pip install yfinance pandas numpy sqlalchemy
+   ```
+3. **Prepare SQL Server** — create the `StockDB` database on SQL Server Express and run the table and view scripts from `code/`.
+4. **Run the Python pipeline** to download, clean, and load the data.
+5. **Open the Power BI report** and refresh it against `StockDB`.
+
+## 📅 Project Timeline
 
 | Phase | Task | Schedule |
-|:---:|---|---|
-| 🟦 01 | Project Scope & Planning | Oct 13 – Oct 16 |
-| 🟩 02 | Data Collection & Inspection | Oct 17 – Oct 21 |
-| 🟨 03 | Data Cleaning & Transformation | Oct 22 – Oct 28 |
-| 🟧 04 | Exploratory Data Analysis & KPIs | Oct 29 – Nov 5 |
-| 🟪 05 | Data Modeling & Dashboard Development | Nov 6 – Nov 15 |
-| 🟫 06 | Validation & Testing | Nov 16 – Nov 21 |
-| 🟥 07 | Documentation & Presentation | Nov 22 – Nov 29 |
-| 🏆 08 | Final Submission | **Nov 30, 2026** |
+| --- | --- | --- |
+| 01 | Project Scope & Planning | Oct 13 – Oct 16 |
+| 02 | Data Collection & Inspection | Oct 17 – Oct 21 |
+| 03 | Data Cleaning & Transformation | Oct 22 – Oct 28 |
+| 04 | Exploratory Data Analysis & KPIs | Oct 29 – Nov 5 |
+| 05 | Data Modeling & Dashboard Development | Nov 6 – Nov 15 |
+| 06 | Validation & Testing | Nov 16 – Nov 21 |
+| 07 | Documentation & Presentation | Nov 22 – Nov 29 |
+| 08 | Final Submission | Nov 30, 2026 |
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0F766E,50:00C9A7,100:F5B700&height=4" width="100%" />
+## 📚 Documentation
 
-## 👥 Team Members
-
-This project is developed collaboratively by a team of six DEPI trainees.
-
-<div align="center">
-
-| Team Member | Role |
-|---|---|
-| أحمد عبدالحميد محمد الجندي | ![SQL](https://img.shields.io/badge/SQL%20Developer-336791?style=flat-square&logo=postgresql&logoColor=white) |
-| أحمد عبدالباسط مصطفى | ![Python](https://img.shields.io/badge/Python%20Developer-3776AB?style=flat-square&logo=python&logoColor=white) |
-| رقية محمد عبدالسلام شلبي | ![Python](https://img.shields.io/badge/Python%20Developer-3776AB?style=flat-square&logo=python&logoColor=white) |
-| زينب عبدالمنعم دياب | ![SQL](https://img.shields.io/badge/SQL%20Developer-336791?style=flat-square&logo=postgresql&logoColor=white) ![GitHub](https://img.shields.io/badge/GitHub%20Manager-181717?style=flat-square&logo=github&logoColor=white) |
-| بيشوي سامي يوسف بقطر | ![Power BI](https://img.shields.io/badge/Power%20BI%20Developer-F2C811?style=flat-square&logo=powerbi&logoColor=black) |
-| محمد إبراهيم عبدالله غنيم | ![Power BI](https://img.shields.io/badge/Power%20BI%20Developer-F2C811?style=flat-square&logo=powerbi&logoColor=black) |
-
-</div>
-
-```mermaid
-%%{init: {"theme": "base", "themeVariables": {"pie1": "#336791", "pie2": "#3776AB", "pie3": "#F2C811", "pieTitleTextSize": "18px", "pieSectionTextColor": "#ffffff", "pieStrokeColor": "#0B1F3A"}}}%%
-pie showData title Team Roles
-    "SQL Developers" : 2
-    "Python Developers" : 2
-    "Power BI Developers" : 2
-```
-
-**🎓 Project Supervisor:** ENG. Adel Youssef
-
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:F5B700,50:00C9A7,100:0F766E&height=4" width="100%" />
-
-## 📚 Project Documentation
-
-The following documents cover the first phase of the project:
+All project documents are in the `documetation/` directory:
 
 | Document | Description |
-|---|---|
+| --- | --- |
 | 📄 Literature Review | Research background, data sources, and project implications |
-| 📄 Project Planning & Management | Project proposal, timeline, responsibilities, risks, and KPIs |
-| 📄 Requirements Gathering | Project requirements and scope documentation |
+| 📄 Project Planning & Management | Proposal, timeline, responsibilities, risks, and KPIs |
+| 📄 Requirements Gathering | Project requirements and scope |
 
-📂 All documentation is available in the `documetation/` directory.
+## 👥 Team
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0F766E,50:00C9A7,100:F5B700&height=4" width="100%" />
+**Team Stock Vision** — Digital Egypt Pioneers Initiative (DEPI)
 
-## 🔍 Research & Data Source
+| Member | Role |
+| --- | --- |
+| أحمد عبدالحميد محمد الجندي | SQL Developer |
+| أحمد عبدالباسط مصطفى | Python Developer |
+| رقية محمد عبدالسلام شلبي | Python Developer |
+| زينب عبدالمنعم دياب | SQL Developer & GitHub Manager |
+| بيشوي سامي يوسف بقطر | Power BI Developer |
+| محمد إبراهيم عبدالله غنيم | Power BI Developer |
 
-**Primary Data Source:** [Yahoo Finance](https://finance.yahoo.com/)
+**Trainer / Supervisor:** Eng. Adel Youssef
 
-The project intends to use historical daily stock market observations, including:
+## ⚠️ Disclaimer
 
-<div align="center">
+This project is for educational and analytical purposes only. Historical performance and volatility do not guarantee future returns. The dashboard supports data-driven analysis and does not provide investment recommendations.
 
-<img src="https://img.shields.io/badge/📅_Date-0F766E?style=for-the-badge" />
-<img src="https://img.shields.io/badge/🟢_Open-16A34A?style=for-the-badge" />
-<img src="https://img.shields.io/badge/⬆️_High-2563EB?style=for-the-badge" />
-<img src="https://img.shields.io/badge/⬇️_Low-DC2626?style=for-the-badge" />
-<img src="https://img.shields.io/badge/🔴_Close-9333EA?style=for-the-badge" />
-<img src="https://img.shields.io/badge/🔊_Volume-F59E0B?style=for-the-badge" />
-<img src="https://img.shields.io/badge/✨_Adj._Close_(when_available)-0369A1?style=for-the-badge" />
-
-</div>
-
-<br/>
-
-Data availability, coverage, and refresh frequency will be verified during implementation.
-
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:F5B700,50:00C9A7,100:0F766E&height=4" width="100%" />
-
-## ⚠️ Important Disclaimer
-
-> [!WARNING]
-> This project is intended for educational and analytical purposes only.
->
-> Historical stock performance and volatility do not guarantee future returns. The dashboard is designed to support data-driven analysis, not provide guaranteed investment recommendations.
-
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0F766E,50:00C9A7,100:F5B700&height=4" width="100%" />
-
-## 📌 Project Information
-
-| Attribute | Details |
-|---|---|
-| 🇪🇬 Initiative | Digital Egypt Pioneers Initiative (DEPI) |
-| 🎓 Track | Professional Data Analysis |
-| 📈 Project | Stock Market Analytics & Investment Decision Support Dashboard |
-| 🧭 Phase | Phase 1 – Planning & Research |
-| 📤 Submission Date | October 16, 2026 |
-| 🏁 Final Deadline | November 30, 2026 |
-
-<br/>
+---
 
 <div align="center">
 
-🟩 🟥 🟩 🟩 🟥 🟩 🟩 🟩 🟥 🟩 &nbsp;📊&nbsp; 🟥 🟩 🟩 🟥 🟩 🟩 🟥 🟩 🟩 🟩
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:F5B700,50:00C9A7,100:0B1F3A&height=140&section=footer&reversal=true" width="100%" />
-
-<b>📊 Turning Data Into Decisions | 🇪🇬 DEPI Professional Data Analysis</b>
+**📊 Turning Data Into Decisions · DEPI Professional Data Analysis**
 
 </div>
