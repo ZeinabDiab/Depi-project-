@@ -196,7 +196,6 @@ All project documents are in the `documetation/` directory:
 | رقية محمد عبدالسلام شلبي | Python Developer |
 | زينب عبدالمنعم دياب | SQL Developer & GitHub Manager |
 | بيشوي سامي يوسف بقطر | Power BI Developer |
-| محمد إبراهيم عبدالله غنيم | Power BI Developer |
 
 **Trainer / Supervisor:** Eng. Adel Youssef
 
